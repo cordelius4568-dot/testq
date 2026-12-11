@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Sayısal Dosya Şifreleme</title>
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="appbar">
+  <span class="title">Sayısal Dosya Şifreleme</span>
+  <small id="engineInfo">motor yükleniyor…</small>
+</header>
+
+<main class="container py-3">
+  <p class="text-muted">Dosyayı şifreleyip çözücü koduyla birlikte tek bir <code>.wasm</code> dosyasına gömün; aynı dosyayı şifreyle geri çözün. Her şey cihazınızda çalışır: uygulamanın internet izni yoktur.</p>
+
+  <section class="card shadow-sm mb-3">
+    <div class="card-body">
+      <h2 class="h5 mb-3">1. Şifrele</h2>
+      <form id="encryptForm">
+        <div class="form-group">
+          <label for="encryptFile">Dosya seç</label>
+          <input class="form-control-file" type="file" id="encryptFile" required>
+          <small class="form-text text-muted">Sınır yok; dosya cihaz belleğine okunur, büyük dosyalarda RAM sınırlayıcıdır.</small>
+        </div>
+        <div class="form-group">
+          <label for="encryptPassword">Şifre</label>
+          <input class="form-control" type="password" id="encryptPassword" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+        </div>
+        <div class="form-group">
+          <label for="encryptMemory">WASM bellek modeli</label>
+          <select class="form-control" id="encryptMemory">
+            <option value="auto" selected>Otomatik (32-bit sığarsa 32-bit, sığmazsa 64-bit)</option>
+            <option value="64">Her zaman 64-bit (Wasm 3.0 memory64)</option>
+          </select>
+          <small class="form-text text-muted">64-bit modül için WebView'ın memory64 desteği gerekir (güncel Android System WebView).</small>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Şifrele ve .wasm kaydet</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="card shadow-sm mb-3">
+    <div class="card-body">
+      <h2 class="h5 mb-3">2. Şifreyi çöz</h2>
+      <form id="decryptForm">
+        <div class="form-group">
+          <label for="decryptFile">Şifrelenmiş WASM dosyası</label>
+          <input class="form-control-file" type="file" id="decryptFile" required>
+        </div>
+        <div class="form-group">
+          <label for="decryptPassword">Şifre</label>
+          <input class="form-control" type="password" id="decryptPassword" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+        </div>
+        <button class="btn btn-success btn-block" type="submit">Çöz ve orijinal dosyayı kaydet</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="status" class="alert d-none" role="alert"></div>
+
+  <section class="card border-0 bg-light mb-4">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="h6 mb-0">Canlı günlük</h2>
+        <div>
+          <button type="button" class="btn btn-sm btn-outline-secondary" id="logCopy">Kopyala</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" id="logClear">Temizle</button>
+        </div>
+      </div>
+      <div class="termlog" id="log" role="log" aria-live="polite" aria-label="Derleme ve çözme günlüğü">
+        <div class="log-empty" id="logEmpty">Şifreleme veya çözme başladığında adımlar burada canlı akar.</div>
+      </div>
+      <small class="text-muted d-block mt-2">Günlükte parola veya anahtar asla görünmez. Kaydedilen dosyalar <b>İndirilenler/SayisalSifre</b> klasörüne yazılır.</small>
+    </div>
+  </section>
+</main>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

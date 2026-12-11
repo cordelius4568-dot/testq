@@ -1,0 +1,18 @@
+:root{box-sizing:border-box}
+body{background:#f4f6f9;padding-bottom:env(safe-area-inset-bottom,0px)}
+.appbar{position:sticky;top:0;z-index:5;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;background:#14213d;color:#fff}
+.appbar .title{font-size:1.15rem;font-weight:500}
+.appbar small{opacity:.7}
+.card{border-radius:10px}
+.termlog{background:#0f1722;color:#d6e2f0;border-radius:6px;padding:12px;min-height:120px;max-height:360px;overflow:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;overflow-wrap:anywhere}
+.termlog .ll{display:flex;gap:10px}
+.termlog .lt{color:#6f8196;flex:0 0 auto;min-width:3.8em;text-align:right}
+.termlog .lm{flex:1 1 auto;white-space:pre-wrap}
+.termlog .ll-ok .lm{color:#7bd88f}
+.termlog .ll-warn .lm{color:#f2c46d}
+.termlog .ll-err .lm{color:#ff7b72}
+.termlog .ll-prog .lm{color:#79c0ff}
+.termlog .ll-dim .lm{color:#8da2b8}
+.termlog .ll-cli .lm{color:#c9b6ff}
+.termlog .log-empty{color:#6f8196}
+.btn-block{padding:.7rem 1rem}

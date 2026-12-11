@@ -1,0 +1,19 @@
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.site-header{--bg:#111111;--bar:#262626;--text:#ffffff;--line:#cdcdcd;--accent:#e95420;
+  background:var(--bg);color:var(--text);font-family:"Ubuntu",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:300}
+.site-header,.site-header *{box-sizing:border-box}
+.site-header .top{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 16px;background:var(--bg);border-bottom:2px solid var(--line)}
+.site-header .brand{font-size:1rem;color:var(--text);text-decoration:none}
+.site-header .right{display:flex;align-items:center;gap:20px}
+.site-header .top button{background:none;border:0;color:var(--text);font:inherit;font-size:1rem;cursor:pointer;display:flex;align-items:center}
+.site-header .sub{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;background:var(--bar)}
+.site-header .logo{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-size:1.4rem}
+.site-header .logo-img{width:32px;height:32px;display:block}
+.site-header .chev{background:none;border:0;color:var(--text);cursor:pointer;padding:8px}
+.site-header .chev svg{transition:transform .2s}
+.site-header .sub.open .chev svg{transform:rotate(180deg)}
+.site-header .drop{display:none;background:var(--bar);border-top:1px solid #444;padding:8px 20px 16px}
+.site-header .drop.show{display:block}
+.site-header .drop a{display:block;padding:10px 0;color:var(--text);text-decoration:none;opacity:.85}
+.site-header .drop a:hover{opacity:1;text-decoration:underline}
+.site-header a:focus-visible,.site-header button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

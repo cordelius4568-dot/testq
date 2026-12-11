@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>Sayısal Dosya Şifreleme</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='nav.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <nav class="top" aria-label="Ana menü">
+    <a class="brand" href="#">Canonical Archlinux</a>
+    <div class="right">
+      <button type="button" aria-label="Ara">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
+      </button>
+      <button type="button">Menu</button>
+    </div>
+  </nav>
+  <div class="sub" id="sub">
+    <a class="logo" href="#">
+      <img class="logo-img" src="{{ url_for('static', filename='archlinux-logo.svg') }}" alt="Archlinux logosu" width="32" height="32">
+      Archlinux Server
+    </a>
+    <button type="button" class="chev" id="chev" aria-label="Alt menü" aria-expanded="false" aria-controls="drop">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+    </button>
+  </div>
+  <div class="drop" id="drop">
+    <a href="#">Genel Bakış</a>
+    <a href="#">Kurulum</a>
+    <a href="#">Dokümantasyon</a>
+  </div>
+</header>
+
+<main class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="intro mb-4">
+        <h1 class="h3">Dosyaları WASM ikili modülü olarak şifrele</h1>
+        <p class="text-muted mb-0">Ses, müzik, fotoğraf, video ve diğer dosyaları şifreleyin. Şifreli veri, çözücü koduyla birlikte sunucuda anında derlenen bir .wasm dosyasına gömülür; aynı .wasm dosyasını yükleyip şifreyle WAMR içinde çözün.</p>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <section class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h2 class="h5 mb-3">1. Şifrele</h2>
+              <form id="encryptForm">
+                <div class="form-group">
+                  <label for="encryptFile">Dosya seç</label>
+                  <input class="form-control-file" type="file" id="encryptFile" name="file" required>
+                  <small class="form-text text-muted">Yükleme sınırı yok; dosya ve çıktı sunucu belleğinde tutulur. 32-bit modül ≈ 3,8 GiB'a kadar yeter, daha büyük dosyalar otomatik 64-bit olur.</small>
+                </div>
+                <div class="form-group">
+                  <label for="encryptPassword">Şifre</label>
+                  <input class="form-control" type="password" id="encryptPassword" name="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+                  <small class="form-text text-muted">Uzunluk sınırı yok; uzun ve benzersiz bir parola önerilir. Şifrenizi kaybederseniz dosya çözülemez.</small>
+                </div>
+                <div class="form-group">
+                  <label for="encryptMemory">WASM bellek modeli</label>
+                  <select class="form-control" id="encryptMemory" name="memory">
+                    <option value="auto" selected>Otomatik (32-bit sığarsa 32-bit, sığmazsa 64-bit)</option>
+                    <option value="64">Her zaman 64-bit (Wasm 3.0 memory64)</option>
+                  </select>
+                  <small class="form-text text-muted">64-bit modüller WAMR'da klasik yorumlayıcıyla çalışır ve ≈ 2-3 kat yavaş çözülür; eski WASM çalışma zamanlarında açılmaz. 32-bit modül her yerde çalışır.</small>
+                </div>
+                <button class="btn btn-primary btn-block" type="submit">Şifrele ve WASM indir</button>
+              </form>
+            </div>
+          </section>
+        </div>
+
+        <div class="col-md-6 mb-4">
+          <section class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h2 class="h5 mb-3">2. Şifreyi çöz</h2>
+              <form id="decryptForm">
+                <div class="form-group">
+                  <label for="decryptFile">Şifrelenmiş WASM dosyası</label>
+                  <input class="form-control-file" type="file" id="decryptFile" name="file" accept=".wasm,application/wasm,.txt,text/plain" required>
+                </div>
+                <div class="form-group">
+                  <label for="decryptPassword">Şifre</label>
+                  <input class="form-control" type="password" id="decryptPassword" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+                </div>
+                <button class="btn btn-success btn-block" type="submit">Çöz ve orijinal dosyayı indir</button>
+              </form>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div id="status" class="alert d-none" role="alert" aria-live="polite"></div>
+
+      <section class="card border-0 bg-light mt-2">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2 class="h6 mb-0">Canlı günlük</h2>
+            <div>
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="logCopy">Kopyala</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="logClear">Temizle</button>
+            </div>
+          </div>
+          <div class="termlog" id="log" role="log" aria-live="polite" aria-label="Derleme ve çözme günlüğü">
+            <div class="log-empty" id="logEmpty">Şifreleme (derleme) veya çözme başladığında adımlar burada canlı akar.</div>
+          </div>
+          <small class="text-muted d-block mt-2">Günlükte parola veya anahtar asla görünmez. Her satırın solundaki sayı, işlemin başlangıcından geçen saniyedir.</small>
+        </div>
+      </section>
+
+      <p class="small text-muted mt-4 mb-0">Dosyalar bu uygulamanın çalıştığı sunucuda yalnızca bellekte işlenir, diske yazılmaz. İnternete açacaksanız mutlaka HTTPS ve erişim koruması ekleyin.</p>
+    </div>
+  </div>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
